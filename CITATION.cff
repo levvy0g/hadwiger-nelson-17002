@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite Levy Ezra's paper when using this construction or its verification tools."
+type: software
+version: "1.0.0"
+abstract: >-
+  Levy Ezra gives an explicit periodic partial six-coloring with
+  1/u = 921844771786187379087130/54217565558311843657 (approximately 17,002.695755).
+  Every unit-distance graph in the plane on at most 17,002 vertices is six-colorable.
+  Replay with python3 verify/verify.py from the repository root.
+title: "A periodic partial six-coloring of the plane and a bound for unit-distance graphs"
+authors:
+  - family-names: Ezra
+    given-names: Levy
+repository-code: "https://github.com/levvy0g/hadwiger-nelson-17002"
+url: "https://github.com/levvy0g/hadwiger-nelson-17002/tree/v1.0.0/paper"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A periodic partial six-coloring of the plane and a bound for unit-distance graphs"
+  authors:
+    - family-names: Ezra
+      given-names: Levy
+  year: 2026
+  url: "https://github.com/levvy0g/hadwiger-nelson-17002/blob/v1.0.0/paper/main.pdf"
+  license: CC-BY-4.0

@@ -1,0 +1,503 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.85in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx,booktabs,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Levy Ezra},
+ pdftitle={A periodic partial six-coloring of the plane and a bound for unit-distance graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\cert}{\texttt{PC6-791fbd55dc3e144c}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title[Periodic partial six-colorings of the plane]{A periodic partial six-coloring of the plane\\ and a bound for unit-distance graphs}
+\author{Levy Ezra}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a periodic partial six-coloring of the Euclidean plane in which no
+two points of the same color are a unit distance apart. The reciprocal of the
+uncovered fraction is $17\,002.695755\ldots$. The construction uses four rows
+of tiles. With seams that cross the nominal row boundaries we reduce the uncovered
+area by approximately $58.88\%$ relative to the construction of Parts. A random translation
+gives a proper six-coloring of every unit-distance graph on at most $17\,002$
+vertices. We give rational coordinates, an exact verification, and two bounds
+on how far this construction can be improved under specified restrictions.
+\end{abstract}
+\maketitle
+
+\section{The construction and its consequence}
+A partial six-coloring assigns each point of $\R^2$ either one of six colors
+or the status \emph{deleted}. It is proper if each color avoids distance one.
+For a measurable periodic coloring let $u$ be the deleted area in a period
+divided by the area of that period. Write $\rho=1/u$ when $u>0$.
+
+\begin{theorem}\label{thm}
+There is a proper doubly periodic partial six-coloring of $\R^2$ with
+\[
+ \rho=\frac{921844771786187379087130}{54217565558311843657}
+       \simeq 17\,002.695755395525 .
+\]
+The colored fraction is approximately $99.994118579698\%$. A period has $108$ colored and $282$ deleted convex polygonal pieces with
+vertices in $10^{-12}\mathbb Z^2$. Their interiors are disjoint and every
+boundary point has exactly one owner. For each color $i$, even the closure
+of its class $C_i$ avoids every distance in
+\[
+ [\,0.999999999394403,\ 1.000000000003999\,].
+\]
+\end{theorem}
+
+\begin{corollary}\label{graph}
+Every unit-distance graph in $\R^2$ on at most $17\,002$ vertices is
+six-colorable. A seven-chromatic example must have at least $17\,003$ vertices.
+\end{corollary}
+\begin{proof}
+Translate the coloring uniformly modulo its period lattice. Each vertex
+is deleted with probability $u$, so the expected number deleted is at most
+$17\,002u<1$. Some translate deletes none. It colors every edge properly.
+\end{proof}
+
+Parts \cite[Section 2.3]{parts} obtained $\rho\simeq 6992.1655504123$.
+The decrease in $u$ is therefore approximately $58.88\%$.
+O'Neill et al.\ \cite[Theorem 1]{oneill} proved the vertex bound $10\,689$.
+Corollary~\ref{graph} uses only the area of the deleted set and requires no
+assumption on crossings or independence.
+
+By de Bruijn and Erd\H{o}s \cite{de}, failure of six-colorability of the
+plane would have a finite witness. The result of \cite{five} excludes five colors.
+Sokolov and Voronov \cite{sv} prove a seven-color lower bound for certain
+map-type colorings, including polygonal maps. Our coloring leaves a
+positive area uncovered. The unrestricted question remains open.
+
+\clearpage
+\section{Four rows and two seams}\label{construction}
+\noindent\includegraphics[width=\linewidth]{periods.pdf}
+\begin{center}\begin{minipage}{.97\linewidth}\small
+\textbf{Figure 1.} A shows two periods in each direction at equal scale.
+The dashed lines separate periods. B and C enlarge the white gaps in
+local tile coordinates. Both axes in each detail use thousandths of a unit.
+B shows the two bases meeting across $y=0$. C shows the wave near $x=0$,
+with $0.872$ subtracted from the vertical coordinate. The gaps are too
+small to resolve at the scale of A.
+\end{minipage}\end{center}
+
+The half-width $h$, width $w$, band pitch $H$ and offset $d$ are
+\[
+ 10^{12}(h,w,H,d)=(250000000001,500000000002,1843689543565,21565535028).
+\]
+Thus $w=2h$. Each of two bands contains three upward tiles and three
+downward tiles. Repeat by $U=(3w,0)$ and $W=(0,2H)$. The prototype is
+\[
+ T=\{(x,y):0\le x\le w,\ b(x)\le y\le f(x)\}.
+\]
+The base $b$ and wave $f$ interpolate the knots in Appendix~\ref{data}.
+For band $r\in\{0,1\}$, column $j\in\{0,1,2\}$, and sign $s=\pm1$, put
+$e=(-1)^rs$ and send $(x,y)\in T$ to
+\[
+ \big((j-1)w+3rh+\mathbf1_{\{e<0\}}(w+d)+ex,\quad rH-H_0+sy\big),
+ \qquad H_0=10^{-12}\lfloor 10^{12}H/2\rfloor .
+\]
+Give the image color $j+1$ for $s=1$ and $j+4$ for $s=-1$. The horizontal
+origin of each copy may be reduced modulo $3w$. In particular, successive
+bands reverse the horizontal orientation of a given color.
+
+\clearpage
+\section{Where the area is gained}
+Within a band the two rows face each other across their bases. In the
+coordinates of the upward tile, the lower tile ends at $-b((d-x)\bmod w)$.
+The base and wave gaps are nonnegative precisely when
+\begin{equation}\label{gaps}
+ \begin{aligned}
+ b(x)+b((d-x)\bmod w)&\ge0 &&(0\le x\le w),\\
+ f(x)+f(x+h)&\le H &&(0\le x\le h).
+ \end{aligned}
+\end{equation}
+At a wrap we check both one-sided limits in the first inequality.
+The waves are staggered by half a column since $3h\equiv h\pmod w$.
+
+\medskip
+\noindent\makebox[\linewidth]{\includegraphics[width=.93\linewidth]{progression.pdf}}
+\begin{center}\begin{minipage}{.97\linewidth}\small
+\textbf{Figure 2.} The base seam at four stages, with $\rho$ in each heading.
+Both axes use thousandths. White is deleted. The dashed line is the former
+boundary. The first panel joins the rounded corner coordinates of Parts
+by chords for illustration. The other three use the archived base profiles.
+\end{minipage}\end{center}
+
+An aligned corner leaves a gap on both sides of the baseline. Shifting one
+row by $0.006$ separates the two tips. A triangle from each row can now
+enter the gap without cutting into the facing tile. The two bands shift
+in opposite senses, so this happens at both bases, including the seam
+across a period boundary after a change of origin.
+
+The larger gain comes from dropping the condition $b\ge0$ altogether.
+Where the facing tile recedes by $a$, the base may descend by $a$.
+For example, in the final tile $b(0.035565535028)=-0.005870675827$
+and $b(0.486000000002)=0.005870675827$. Thus the
+outer seam can interlock just as the waves already do at the middle seam.
+
+For fixed knot positions we optimized the heights under \eqref{gaps} and
+the distance constraints of Section~\ref{bound}. A first signed solution
+used $13$ base and $27$ wave knots. Moving the knots and the shift gave the
+final $27$ and $43$ knots. The three rational certificates in order use
+$312$, $234$ and $390$ pieces. Only the final coordinates enter the proof.
+
+Integrating by trapezoids gives, for $N=921844771786187379087130$,
+\[
+ \frac{\int_0^w b(x)\,dx}{hH}=\frac{51211013870216928573}{N},\qquad
+ 1-\frac{\int_0^w f(x)\,dx}{hH}=\frac{3006551688094915084}{N}.
+\]
+Thus the base still accounts for about $94.45\%$ of the uncovered area.
+
+\clearpage
+\section{Exact verification of the construction}\label{verification}
+\begin{proof}
+Use zero-based indices in Appendix~\ref{data}. Cut the prototype by joining
+the corresponding base and wave knots in the following lists.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ b &0&5&10&15&18&19&20&21&23&26\\
+ f &0&8&9&10&11&13&14&15&33&42
+\end{array}
+\]
+Consecutive cuts enclose nine polygons. For each upward tile take the gaps
+in \eqref{gaps} over consecutive matched knots, splitting the base at $d$
+and the wave at $h$ and using both halves of the wave. Keep positive-area
+slabs, removing repeated and collinear vertices. This gives $47$ deleted
+pieces per upward tile. Orient all polygons counterclockwise.
+
+\smallskip\noindent\emph{Partition.}
+The following finite tests use integer ticks and rational comparisons.
+For each directed edge every other vertex lies strictly to its left. The
+shoelace sums give
+\[
+\begin{aligned}
+ \text{total area}&=\frac{276553431535856213726139}{50000000000000000000000}
+                    =|\det(U,W)|,\\
+ \text{deleted area}&=\frac{162652696674935530971}{500000000000000000000000}.
+\end{aligned}
+\]
+Take horizontal origins in $[-3h,3h)$. Across all pieces the coordinate
+spans are $2.228434464981$ and $3.786351682536$. For two pieces within
+distance $R=1.000000000004$, the absolute translate indices are bounded
+by the respective spans plus $R$, divided by the corresponding period lengths $3w$ and $2H$.
+Rounding each quotient up gives $(3,2)$. For each distinct pair of
+instances with intersecting bounding boxes, some directed edge of one
+piece has the other entirely in its closed exterior half-plane.
+All $3408$ candidate tests pass. This excludes interior overlap. The
+periodic union of closed pieces is locally finite and closed. Its complement
+is open and has zero area by the area sum, hence is empty.
+
+\smallskip\noindent\emph{Ownership.}
+Assign each point $p$ to the piece containing $p+\epsilon(1000003,1)$ in its
+interior for all sufficiently small $\epsilon>0$. No edge is parallel to
+this vector. Local finiteness gives a unique owner. The flags in the file
+agree with this rule. A separate check splits edges at incident vertices
+and counts owners at $883$ vertices and $1272$ open-segment midpoints.
+Ownership is constant on each resulting open segment.
+
+\smallskip\noindent\emph{Distances.}
+For each color the maximum squared distance within one tile and minimum
+squared distance between distinct copies are, respectively,
+\[
+ D^2=\frac{49999999939440233835553}{50000000000000000000000},\qquad
+ R^2=\frac{62500000000500000000001}{62500000000000000000000}.
+\]
+For the maximum, compare all vertex pairs. For the minimum, check vertices
+against opposite edges in both orders, including endpoints. For a vertex $v$
+and segment $a+[0,1]e$, the only interior candidate is the projection at
+$t=(v-a)\cdot e/\|e\|^2$ when $0<t<1$. These tests
+suffice by convexity on each piece and separation of distinct copies.
+The base knot $26$ and wave knot $0$ attain $D$. Horizontal translates
+have facing sides $2w=R$ apart. Squaring the stated decimal endpoints
+places the entire interval strictly between $D$ and $R$. Dividing the
+area sums gives the claimed reciprocal.
+\end{proof}
+
+\clearpage
+\section{A ceiling for alternating bands}\label{bound}
+
+We now allow unequal profiles and any even number of bands. Keep the
+three columns, signs, colors and horizontal positions of
+Section~\ref{construction}, with the horizontal pattern repeated every two
+bands and $0\le d\le h$. Allow positive pitches of mean $H$. A tile fills
+each vertical slice between two integrable graphs on $[0,2h]$ in its local
+frame. Keep the facing rows in their prescribed order. Require diameter
+at most one within a tile and separation at least one between distinct
+tiles of a color, with the next outward base above the current wave in
+local coordinates. These weak distance inequalities allow limiting contacts.
+
+\begin{proposition}\label{strip}
+For $h=1/4$ or $h=0.250000000001$, every such layout has
+$u>1/17100$. This includes profiles made of exact unit-circle arcs.
+\end{proposition}
+
+\begin{proof}
+Let $b,f$ now denote the averages of the local base and wave profiles over
+all tiles. Put $C(r)=\sqrt{1-r^2}$. Besides \eqref{gaps}, the averages satisfy,
+for $x,z\in[0,w]$,
+\begin{align}
+ f(x)-b(z)&\le C(x-z), \tag{D}\label{diam}\\
+ f(x)-b(z)&\le H-C\big(\min\{h-d+x+z,5h+d-x-z\}\big). \tag{S}\label{sep}
+\end{align}
+Indeed, (D) compares points of one tile. In (S) the next same-color
+base is reflected horizontally. The two flanking copies have horizontal
+offsets $h-d+x+z$ and $5h+d-x-z$, whose minimum is at most $3h$.
+The outward neighbor map permutes the tiles, and each pitch occurs
+equally often. The base and wave matchings likewise permute the tiles
+for fixed local abscissa, giving \eqref{gaps} on averaging. The mean
+area lost per tile is $\loss=hH+\int_0^w(b-f)$.
+
+We pair parts of the base with parts of the wave so that the unknown
+heights cancel. Set
+\[
+ \begin{aligned}
+ \lambda&=h/17100, & \ell&=a+b_0-\lambda, & n&=d/2+a-m,\\
+ p&=a+\ell, & t&=(h+\lambda)/2+d-m, & L&=d+p-n-b_0 .
+ \end{aligned}
+\]
+The parameters $a,b_0,m$ are specified below. Use the following
+length-preserving pairings, ignoring endpoints and empty intervals.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Wave interval for $x$ & Base argument $z$ & Inequality\\
+\midrule
+$[0,a]$ & $w-x$ & D\\
+$[a,n]$ & $L-(x-a)$ & S\\
+$[h-m,h-b_0]$ & $m+(h-b_0-x)$ & S\\
+$[h-b_0,h+n]$ & $d+p-(x-h+b_0)$ & D\\
+$[w-m,w]$ & $w-x$ & D\\
+$[t,t+\ell]$ & $2m-b_0+\ell-(x-t)$ & S\\
+$[t+h,t+h+\ell]$ & $w-a-(x-t-h)$ & S\\
+\bottomrule
+\end{tabular}
+\end{center}
+The images partition $[0,d+p]\cup[w-p,w]$. The unused base is invariant
+under $z\mapsto d-z\bmod w$, so its integral is nonnegative. The unused
+wave is invariant under addition of $h$ modulo $w$, so its integral is
+at most $H/2$ times its length. Both assertions follow by integration
+of \eqref{gaps}.
+
+\clearpage
+On the first three S rows use $h-d+x+z$, and on the last use $5h+d-x-z$.
+Using either offset in place of the minimum only weakens the bound.
+The total length of the wave intervals is $2(n+m+\ell)$ and the S rows
+have length $n-a+m-b_0+2\ell$. The remaining coefficient of $H$ is thus
+$a+b_0-\ell=\lambda$. Write $I(r,s)=\int_0^s C(r-2v)\,dv$. Substitution gives
+\begin{equation}\label{transport}
+\begin{aligned}
+ \loss-\lambda H\ \ge{}&
+ (n-a)C(h-\lambda+2a-d/2+m)\\
+ &+(m-b_0)C(2h-d+m-b_0)\\
+ &+2\ell C((3h-\lambda)/2+m+a)\\
+ &-I(2h,a)-I(2h,m)-I(h+\lambda-2m,n+b_0).
+\end{aligned}
+\end{equation}
+
+\smallskip\noindent\emph{Rational positivity certificate.}
+Interpolate $a,b_0,m$ linearly in $d$ between consecutive rows of the
+following table. All entries are in millionths, with $A=10^6\lambda$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$10^6d$&$10^6a$&$10^6b_0$&$10^6m$\\
+\midrule
+0&6000&0&0\\
+10000&2000&5000&5000\\
+14000&1700&4460&4460\\
+18000&1784&2686&4668\\
+21000&1917&1135&5010\\
+22000&1962&617&5125\\
+23000&2007&98&5242\\
+24000&1874&0&5503\\
+27000&1350&0&6390\\
+35000&$A$&0&8750\\
+$10^6h$&$A$&0&62500\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the endpoints check $a,b_0,\ell,m-b_0,n-a,w-d-2p\ge0$, and
+$n\le t\le t+\ell\le h-m$ on intervals with $\ell$ not identically zero.
+The table also gives $n+m\le h$. These affine tests ensure the stated
+order throughout. In \eqref{transport} all arguments of $C$, including the integration
+endpoints, have absolute value at most $11/20$.
+
+Put $c_0=1$, $c_i=c_{i-1}(2i-3)/(2i)$ and
+$P(r)=\sum_{i=0}^9 c_i r^{2i}$. The binomial series gives
+\[
+ P(r)+\tfrac32 c_{10}r^{20}\le C(r)\le P(r)
+\]
+since the omitted terms are negative and their successive absolute
+ratios are at most $(11/20)^2<1/3$. Use the lower polynomial in the
+positive terms of \eqref{transport} and integrate the upper one in $I$.
+
+On each of the ten intervals rescale $d$ affinely to $v\in[0,1]$. For
+the resulting polynomial $\sum_{j=0}^{21}q_jv^j$ compute
+$\beta_k=\sum_{j=0}^k q_j\binom{k}{j}/\binom{21}{j}$.
+For both values of $h$ all $22$ coefficients on each interval exceed
+$146002/10^{12}$ by rational arithmetic. The Bernstein basis is
+nonnegative and sums to one. Thus $\loss>\lambda H$, and division by
+$hH$ proves the result.
+\end{proof}
+
+\clearpage
+\section{How much can be filled without moving a tile?}
+\begin{proposition}\label{plug}
+With all original colored points retained, every measurable extension
+has lower asymptotic uncovered density at least $Bu$, where
+\[
+ B=\frac{274672102404384626769467}{277593935658556639523840}>0.9894 .
+\]
+Thus at least $98.94\%$ of the original deleted area is blocked. The reciprocal uncovered fraction is at most
+\[
+ \frac{\rho}{B}=
+ \frac{31676813634532076382054400}{1843436928888487427983}
+ <17\,184 .
+\]
+\end{proposition}
+\begin{proof}
+In each of the $282$ deleted slabs trim $1/300$ of every vertical
+fiber from each end. Test the resulting trapezoid $P$ as follows.
+For each color seek a single translated tile with two witnesses $a,b$
+on its outline such that every point of $P$ is nearer than one to $a$
+and farther than one from $b$. It suffices to use translates whose
+coordinate intervals come within one of the slab in both coordinates.
+
+Let $g$ be the mean of the four corners, counting a repeated corner
+twice. Try as $a$ each vertex and each perpendicular projection of $g$
+onto an edge line if the foot lies on the segment. Check $\|v-a\|^2<1$ at every corner
+$v$. Convexity extends the check to $P$. For $b$ choose a vertex farthest
+from $g$ and put $z=g-b$. Check
+\[
+ \min_{v\ \mathrm{corner}} z\cdot(v-b)>0,\qquad
+ \left(\min_{v\ \mathrm{corner}} z\cdot(v-b)\right)^2>\|z\|^2 .
+\]
+The supporting half-plane and Cauchy--Schwarz give the far inequality.
+All tests use integers after clearing denominators.
+
+Strict inequalities let us move both witnesses into the tile interior.
+Each tile interior is path connected since its continuous base and wave
+are strictly ordered. For each point of $P$, distance along a path between the
+witnesses takes the value one. Thus a successful test for all six colors
+excludes all of $P$, even with half-open boundaries.
+
+Count the area once upon success. On failure bisect the horizontal
+interval and test both children, to depth five, counting unresolved
+leaves as zero. Summing the accepted trapezoid areas and dividing by
+the deleted area in Section~\ref{verification} gives $B$. The blocked
+set repeats periodically even if the added points do not.
+\end{proof}
+
+\section{Reproducibility}
+The certificate \cert{} and verification programs are in release
+\texttt{v1.0.0} of \url{https://github.com/levvy0g/hadwiger-nelson-17002}.
+From the root of the release, run
+\begin{center}
+\verb|python3 verify/verify.py|
+\end{center}
+The Python program uses only the standard library. It checks the partition,
+boundary ownership and distances with integers and \texttt{fractions.Fraction}.
+A separate C++20 program reads the same certificate and checks the geometry
+over $[-6,6]\times[-4,4]$ using 128-bit integers and 384-bit products.
+The two programs share no verification code. Both find zero interior
+overlaps and zero unit contacts. The command also verifies the two bounds
+in Sections~5 and~6.
+
+\clearpage
+\appendix
+\section{Rational coordinates}\label{data}
+The entries below are integers in units of $10^{-12}$. Consecutive entries
+in each pair of columns are joined by straight segments. The row numbers
+are the indices used in Section~\ref{verification}.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Base}&\multicolumn{2}{c}{Wave}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$i$&$x$&$b(x)$&$x$&$f(x)$\\
+\midrule
+0 & 0 & 6054366359 & 0 & 872079451749 \\
+1 & 1074169948 & 5436470509 & 912557951 & 872605676657 \\
+2 & 2069138263 & 4866897633 & 1941757698 & 873195763265 \\
+3 & 3045825936 & 4310692238 & 3213065782 & 873521451377 \\
+4 & 3870310780 & 3843609116 & 4352355751 & 873813318630 \\
+5 & 5027943705 & 3191811992 & 5422466717 & 874087463366 \\
+6 & 9308410640 & 832961182 & 6448285672 & 874350261221 \\
+7 & 9480714598 & 761734660 & 7582506343 & 874640829803 \\
+8 & 12084820430 & -314742468 & 17011100241 & 877044163468 \\
+9 & 12257124388 & -358883902 & 43020225426 & 884277607819 \\
+10 & 16537591323 & -1455468758 & 79003883185 & 895551700854 \\
+11 & 17695224248 & -1752033318 & 122652612626 & 911320610605 \\
+12 & 18519709092 & -1955394165 & 138756799514 & 918086473196 \\
+13 & 19496396765 & -2194126373 & 167733704484 & 930064855587 \\
+14 & 20491365080 & -2435145025 & 207491149042 & 948914651644 \\
+15 & 21565535028 & -2692888554 & 234514113881 & 962981870953 \\
+16 & 22745376652 & -2973082008 & 245069652126 & 968798745233 \\
+17 & 23513195122 & -3153556355 & 246370767203 & 969515754887 \\
+18 & 24916303133 & -3480140525 & 247420226686 & 970094083886 \\
+19 & 26277701846 & -3793637856 & 248380760840 & 970623408519 \\
+20 & 35565535028 & -5870675827 & 249158586061 & 971052047155 \\
+21 & 486000000002 & 5870675827 & 250000000001 & 970859291111 \\
+22 & 495287833184 & 3793637856 & 250912557952 & 970648029402 \\
+23 & 496649231897 & 4356408600 & 251941757699 & 970407119945 \\
+24 & 498052339908 & 4936421003 & 253213065783 & 970106895643 \\
+25 & 498820158378 & 5375591717 & 254352355752 & 969834897546 \\
+26 & 500000000002 & 6054048665 & 255422466718 & 969576879655 \\
+27 &  &  & 256448285673 & 969327258355 \\
+28 &  &  & 257582506344 & 969048713762 \\
+29 &  &  & 267011100242 & 966645380097 \\
+30 &  &  & 293020225427 & 959411935746 \\
+31 &  &  & 329003883186 & 948137842711 \\
+32 &  &  & 372652612627 & 932368932960 \\
+33 &  &  & 388756799515 & 925603070369 \\
+34 &  &  & 417733704485 & 913624687978 \\
+35 &  &  & 457491149043 & 894774891921 \\
+36 &  &  & 484514113882 & 880707672612 \\
+37 &  &  & 495069652127 & 874890798332 \\
+38 &  &  & 496370767204 & 874155794027 \\
+39 &  &  & 497420226687 & 873559765097 \\
+40 &  &  & 498380760841 & 873011339579 \\
+41 &  &  & 499158586062 & 872565015311 \\
+42 &  &  & 500000000002 & 872079769443 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\clearpage
+\begin{thebibliography}{5}
+\raggedright\setlength{\itemsep}{1em}
+\bibitem{de}
+N.~G. de Bruijn and P.~Erd\H{o}s,
+\href{https://combinatorica.hu/~p_erdos/1951-01.pdf}{\emph{A colour problem for infinite graphs and a problem in the theory of relations}},
+Proc. Kon. Ned. Akad. Wetensch. Ser. A \textbf{54} (1951), 371--373.
+
+\bibitem{oneill}
+C.~O'Neill, M.~Kirkby, Astra and Fable,
+{\emph{Six colours suffice for every unit-distance graph with at most 10,689 vertices or 245,510 edges}},
+preprint, 24 November 2026.
+\par\url{https://charlesponeill.com/maths-releases/hadwiger-nelson/hadwiger-nelson.pdf}
+
+\bibitem{five}
+OpenAI,
+{\emph{The Euclidean plane is not five-colorable}},
+preprint, 23 September 2026.
+\par\url{https://github.com/openai/math/tree/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026}
+
+\bibitem{parts}
+J.~Parts, \emph{What percent of the plane can be properly 5- and 6-colored?},
+{arXiv:2010.12668} (2020).
+\par\url{https://arxiv.org/abs/2010.12668}
+
+\bibitem{sv}
+G.~Sokolov and V.~Voronov,
+\emph{On the chromatic number of the plane for map-type colorings},
+{arXiv:2502.01958} (2025).
+\par\url{https://arxiv.org/abs/2502.01958}
+\end{thebibliography}
+\end{document}
